@@ -1,24 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import Header from "./components/Header";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import Hero from "./components/Hero";
+import BackgroundLayers from "./components/BackgroundLayers";
 
 function App() {
+  const theme = createTheme({
+    typography: {
+      main: ["axiforma"],
+    },
+  });
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      {" "}
+      <BackgroundLayers />
+      <div className="App">
+        <Header />
+        <Hero />
+      </div>
+    </ThemeProvider>
   );
 }
 
