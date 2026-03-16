@@ -72,6 +72,7 @@ export default function WhatWeDo() {
                   color: "white",
                   minWidth: "330px",
                   display: "flex",
+                  alignItems: "center",
                   justifyContent: "space-between",
                   borderBottom: "1px solid rgba(255, 255, 255, 0.95)",
                   borderTop:
@@ -80,8 +81,12 @@ export default function WhatWeDo() {
                       : "none",
                   cursor: "pointer",
                   padding: isHovered ? "10px 0 15px" : "7px 0 15px",
-                  height: isHovered ? "80px" : "55px",
-                  transition: "all 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
+                  //   height: isHovered ? "80px" : "55px",
+                  transition: " padding 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
+                  overflow: "hidden",
+                  willChange: "height, padding",
+                  transform: "translateZ(0)",
+                  backfaceVisibility: "hidden",
                 }}
               >
                 {isHovered ? (
@@ -91,10 +96,10 @@ export default function WhatWeDo() {
                       fontSize: "12px",
                       lineHeight: "1.6",
                       textAlign: "left",
-                      animation: "fadeIn 0.6s ease forwards",
+                      animation: "fadeIn 0.4s ease-in-out ",
                       "@keyframes fadeIn": {
                         "0%": { opacity: 0 },
-                        "50%": { opacity: 0.5 },
+                        // "50%": { opacity: 0.5 },
                         "100%": { opacity: 1 },
                       },
                     }}
@@ -105,12 +110,11 @@ export default function WhatWeDo() {
                   <Typography
                     sx={{
                       color: "white",
-                      fontSize: "20px", // Reduced from your current size for elegance
+                      fontSize: "20px",
                       fontWeight: 400,
                       animation: "fadeout 0.9s ease ",
                       "@keyframes fadeout": {
                         "0%": { opacity: 0 },
-
                         "100%": { opacity: 1 },
                       },
                     }}
